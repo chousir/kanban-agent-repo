@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 標題欄 -->
+    <header class="header">
+      <div class="header-content">
+        <h1>📊 Kanban Board</h1>
+        <div class="header-stats">
+          <span class="stat" id="totalTasks">總任務: 0</span>
+          <span class="stat" id="completionRate">完成率: 0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 工具欄 -->
+    <div class="toolbar">
+      <button class="btn btn-primary" id="newTaskBtn">+ 新任務</button>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索任務..." />
+      </div>
+    </div>
+
+    <!-- 新任務模態框 -->
+    <div id="newTaskModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>建立新任務</h2>
+          <button class="close-btn" id="closeModalBtn">&times;</button>
+        </div>
+        <form id="taskForm">
+          <div class="form-group">
+            <label for="taskTitle">任務標題 *</label>
+            <input type="text" id="taskTitle" required />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDesc">描述 *</label>
+            <textarea id="taskDesc" rows="3" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">優先級</label>
+              <select id="taskPriority">
+                <option value="Low">低</option>
+                <option value="Medium" selected>中</option>
+                <option value="High">高</option>
+                <option value="Critical">緊急</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="taskColumn">欄位</label>
+              <select id="taskColumn">
+                <option value="Backlog">Backlog</option>
+                <option value="To Do">To Do</option>
+                <option value="Pending">Pending</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Done">Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskAssignee">指派給</label>
+              <input type="text" id="taskAssignee" placeholder="團隊成員名稱" />
+            </div>
+
+            <div class="form-group">
+              <label for="taskDueDate">截止日期</label>
+              <input type="date" id="taskDueDate" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">建立任務</button>
+            <button type="button" class="btn btn-secondary" id="cancelBtn">
+              取消
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 任務詳情模態框 -->
+    <div id="taskDetailModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="detailTitle">任務詳情</h2>
+          <button class="close-btn" id="closeDetailBtn">&times;</button>
+        </div>
+        <div id="taskDetailContent" class="task-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- 看板容器 -->
+    <div class="board">
+      <div class="column" data-column="Backlog">
+        <div class="column-header">
+          <h3>Backlog</h3>
+          <span class="count" data-column="Backlog">0</span>
+        </div>
+        <div class="tasks" data-column="Backlog"></div>
+      </div>
+
+      <div class="column" data-column="To Do">
+        <div class="column-header">
+          <h3>To Do</h3>
+          <span class="count" data-column="To Do">0</span>
+        </div>
+        <div class="tasks" data-column="To Do"></div>
+      </div>
+
+      <div class="column" data-column="Pending">
+        <div class="column-header">
+          <h3>Pending</h3>
+          <span class="count" data-column="Pending">0</span>
+        </div>
+        <div class="tasks" data-column="Pending"></div>
+      </div>
+
+      <div class="column" data-column="Ongoing">
+        <div class="column-header">
+          <h3>Ongoing</h3>
+          <span class="count" data-column="Ongoing">0</span>
+        </div>
+        <div class="tasks" data-column="Ongoing"></div>
+      </div>
+
+      <div class="column" data-column="Done">
+        <div class="column-header">
+          <h3>Done</h3>
+          <span class="count" data-column="Done">0</span>
+        </div>
+        <div class="tasks" data-column="Done"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
