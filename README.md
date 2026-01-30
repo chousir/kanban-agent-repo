@@ -68,6 +68,116 @@ npm run server
 
 > 💾 **資料持久化**：所有任務會自動保存到 `data/kanban-board.json` 檔案，重啟伺服器後資料不會遺失。
 
+## 使用 Docker 部署
+
+本專案支援 Docker 容器化部署，提供一致的執行環境。
+
+### Docker 快速啟動
+
+#### 方法 1：使用 Makefile（推薦）
+
+```bash
+# 建立 Docker 映像
+make docker-build
+
+# 執行容器
+make docker-run
+
+# 停止容器
+make docker-stop
+```
+
+#### 方法 2：直接使用 Docker 命令
+
+```bash
+# 建立映像
+docker build -t kanban-agent .
+
+# 執行容器
+docker run --rm -p 3000:3000 --name kanban-agent kanban-agent
+
+# 在背景執行
+docker run -d -p 3000:3000 --name kanban-agent kanban-agent
+
+# 停止容器
+docker stop kanban-agent
+```
+
+### Docker 資料持久化
+
+如果需要在容器重啟後保留資料，使用 volume 掛載：
+
+```bash
+# 建立本地資料目錄
+mkdir -p ./data
+
+# 執行容器並掛載資料目錄
+docker run -d -p 3000:3000 \
+  -v $(pwd)/data:/app/data \
+  --name kanban-agent \
+  kanban-agent
+```
+
+### Docker 自訂配置
+
+可以透過環境變數自訂配置：
+
+```bash
+# 自訂埠號
+docker run -d -p 8080:3000 \
+  -e PORT=3000 \
+  --name kanban-agent \
+  kanban-agent
+```
+
+## Makefile 使用指南
+
+本專案提供 Makefile 簡化常用操作。
+
+### Docker 相關命令
+
+| 命令 | 說明 |
+|------|------|
+| `make docker-build` | 建立 Docker 映像 |
+| `make docker-run` | 執行 Docker 容器（前景執行）|
+| `make docker-stop` | 停止執行中的容器 |
+
+### 本地開發命令
+
+| 命令 | 說明 |
+|------|------|
+| `make local-install` | 安裝 npm 依賴 |
+| `make local-build` | 編譯 TypeScript 代碼 |
+| `make local-run` | 啟動本地伺服器 |
+
+### Makefile 自訂參數
+
+可以透過環境變數覆寫預設值：
+
+```bash
+# 使用自訂映像名稱
+DOCKER_IMAGE=my-kanban make docker-build
+
+# 使用自訂埠號
+DOCKER_PORT=8080 make docker-run
+
+# 使用自訂容器名稱
+CONTAINER_NAME=my-kanban-app make docker-run
+```
+
+### 完整開發流程範例
+
+```bash
+# 使用 Docker 開發
+make docker-build     # 建立映像
+make docker-run       # 執行容器
+
+# 或使用本地開發
+make local-install    # 安裝依賴
+make local-build      # 編譯代碼
+make local-run        # 執行伺服器
+```
+
 #### 建立示例資料（可選）
 如果想快速體驗，可以使用 curl 建立示例任務：
 ```bash
